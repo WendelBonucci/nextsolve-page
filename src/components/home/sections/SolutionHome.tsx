@@ -39,7 +39,7 @@ export default function ClientsHome() {
       id: 3,
       image: "/projects/taskManager.png",
       alt: "Task-Manager",
-      href: "https://taskmanager-page.vercel.app/",
+      href: "https://taskmanager-page.nextsolve.com.br/",
       category: "Produtividade",
       title: "Sistema Task Manager",
       description: "Sistema SaaS desenvolvido para auxiliar empresas no gerenciamento de projetos, atividades e equipes, maximizando a produtividade.",
