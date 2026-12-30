@@ -1,72 +1,53 @@
-import type { Metadata } from "next";
 import "./globals.css";
-
-import Header from "@/layout/header/Header";
-import Messenger from "@/layout/Messeger/Messeger";
-import Footer from "@/layout/Footer/Footer";
-
 import { Analytics } from "@vercel/analytics/next";
-
-
-export const metadata: Metadata = {
-  title: "NextSolve | Desenvolvimento de Sistemas e Soluções Tecnológicas",
-
-  description:
-    "A NextSolve é uma empresa de tecnologia especializada no desenvolvimento de sistemas sob medida e soluções digitais para empresas que buscam crescer com inovação.",
-
-  keywords: [
-    "desenvolvimento de sistemas",
-    "empresa de tecnologia",
-    "software sob medida",
-    "soluções digitais",
-    "desenvolvimento web",
-    "automação empresarial"
-  ],
-
-  authors: [{ name: "NextSolve" }],
-
-  icons: {
-    icon: "/logos/logo.png",
-  },
-
-  openGraph: {
-    title: "NextSolve | Soluções Tecnológicas",
-    description:
-      "Desenvolvemos sistemas personalizados e soluções digitais para empresas.",
-    url: "https://nextsolve.com.br",
-    siteName: "NextSolve",
-    images: [
-      {
-        url: "/logos/logo.png",
-        width: 1200,
-        height: 630,
-      },
-    ],
-    locale: "pt_BR",
-    type: "website",
-  },
-
-  robots: {
-    index: true,
-    follow: true,
-  },
+import Link from "next/link";
+import Header from "@/components/Header";
+import Messenger from "@/components/Messenger";
+import { origin, pages, route, social } from "@/components/site";
+export const metadata = {
+  metadataBase: new URL(origin),
+  icons: { icon: "/logos/logo.png" },
 };
-
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="pt-BR">
-      <body className="min-h-full flex flex-col">
+      <body>
+        <a className="skip" href="#conteudo">
+          Pular para o conteúdo
+        </a>
         <Header />
+        <main id="conteudo">{children}</main>
+        <footer>
+          <div className="shell foot">
+            <div>
+              <Link className="brand" href="/">
+                Next<span>Solve</span>
+              </Link>
+              <p>© {new Date().getFullYear()} NextSolve Studio Vision</p>
+            </div>
+            <div>
+              {Object.entries(pages)
+                .slice(1)
+                .map(([key, [name]]) => (
+                  <Link key={key} href={route(key)}>
+                    {name}
+                  </Link>
+                ))}
+            </div>
+            <div>
+              {Object.entries(social).map(([k, v]) => (
+                <a key={k} href={v}>
+                  {k} ↗
+                </a>
+              ))}
+            </div>
+          </div>
+        </footer>
         <Messenger />
-
-        {children}
-
-        <Footer />
-
         <Analytics />
       </body>
     </html>
